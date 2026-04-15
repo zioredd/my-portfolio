@@ -1,241 +1,174 @@
-import React, { useEffect, useState } from "react";
-import "./Navbar.css";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
-import styles from "./logo.module.scss";
+import React, { useState, useEffect, useRef } from "react";
+import { Sun, Moon, Plus, X } from "lucide-react";
 import { TranslationContext } from "../../App";
-import menu_icon from "../../assets/images/lines.png";
-import close from "../../assets/images/close.png";
+import i18n from "i18next";
 
-function Navbar({ changeLang, location }) {
-  const [open, setOpen] = useState(false);
-  const history = useNavigate();
+const Navbar = ({ changeLang, theme, toggleTheme }) => {
   const t = React.useContext(TranslationContext);
-  const [activeLinks] = useState(Array(3).fill(false));
-  const linkLabels = [
-    { label: t("work-nav"), src: "/projects" },
-    { label: t("about-nav"), src: "/about" },
-    { label: t("contact-nav"), src: "/contact" },
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  const [activeSection, setActiveSection] = useState("hero");
+  const isManualScroll = useRef(false);
+  const navRef = useRef(null);
+
+  const navItemsLeft = [
+    { label: t("home-nav") || "Intro", id: "hero" },
+    { label: t("skills") || "Skills", id: "skills" },
+    { label: t("exp-header") || "Exp", id: "experience" },
   ];
 
-  const footerLinks = [
-    {
-      title: t("link"),
-      href: "/",
-    },
-    {
-      title: t("fb"),
-      href: "/",
-    },
-    {
-      title: t("ig"),
-      href: "/",
-    },
-    {
-      title: t("git"),
-      href: "/",
-    },
+  const navItemsRight = [
+    { label: t("edu-header") || "Edu", id: "education" },
+    { label: t("work-nav") || "Work", id: "projects" },
   ];
+
+  const allItems = [...navItemsLeft, ...navItemsRight];
+
+  // Auto-scroll the navbar to the active item
+  useEffect(() => {
+    if (!isCollapsed && navRef.current) {
+      const activeBtn = navRef.current.querySelector(`[data-id="${activeSection}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center"
+        });
+      }
+    }
+  }, [activeSection, isCollapsed]);
 
   useEffect(() => {
-    if (open) {
-      document.body.classList.add("overflow-hidden");
-    } else {
-      document.body.classList.remove("overflow-hidden");
+    const handleScroll = () => {
+      if (isManualScroll.current) return;
+
+      const sections = allItems.map((item) => ({
+        id: item.id,
+        el: document.getElementById(item.id)
+      }));
+
+      const scrollPosition = window.scrollY + 300;
+
+      for (const section of sections) {
+        if (section.el && scrollPosition >= section.el.offsetTop && scrollPosition < section.el.offsetTop + section.el.offsetHeight) {
+          setActiveSection(section.id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [t]);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      isManualScroll.current = true;
+      setActiveSection(id);
+      element.scrollIntoView({ behavior: "smooth" });
+      
+      if (window.innerWidth < 768) {
+        // We stay open to show the active state scroll, then close maybe?
+        // User said "horizontal scrolling should be activated automatically"
+        // so maybe keep it open if it's already open.
+      }
+
+      setTimeout(() => {
+        isManualScroll.current = false;
+      }, 800);
     }
-  }, [open]);
-
-  const isOpen = () => {
-    setOpen(true);
-  };
-
-  const closeMenu = () => {
-    setOpen(false);
-  };
-
-  //lets start animation
-  const item = {
-    exit: {
-      opacity: 0,
-      height: 0,
-      transition: {
-        ease: "easeInOut",
-        duration: 0.3,
-        delay: 0.8,
-      },
-    },
   };
 
   return (
-    <div className="fixed top-0 w-full flex z-[1000] bg-[#F3F1EB]">
-      <header>
-        <div className="flex  justify-between  w-full px-2 md:px-10 py-1">
-          <div className=" justify-center items-center text-[16px] font-[100] hidden md:flex">
-            <Link to="/">
-              <div className={`${styles.logo} font-bold`}>
-                <p className={styles.copyright}>©</p>
-                <div className={styles.name}>
-                  <p className={styles.codBy}>Code by</p>
-                  <p className={styles.dennis}>Zior</p>
-                  <p className={styles.snellenberg}>Ezedin</p>
-                </div>
-              </div>
-            </Link>
-          </div>
-
-          <div className="hidden md:flex">
-            {activeLinks.map((isActive, index) => (
-              <div key={index} className="p-5 druk relative">
-                <Link to={linkLabels[index].src}>
-                  {linkLabels[index].label}
-                </Link>
-                {(location.pathname === linkLabels[index].src || isActive) && (
-                  <div className="w-[8px] h-[8px] bg-[#B0A47F] rounded-full text-center absolute bottom-1/6 left-1/2 duration-300 ease-in-out transition"></div>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="space-x-2 h-full flex items-center">
-            <button onClick={changeLang("en")}>EN</button>
-            <button onClick={changeLang("am")}>አማ</button>
-          </div>
-          <div
-            className="menu w-[40px] h-[40px] bg-[#F3F1EB] rounded-full flex md:hidden overflow-hidden"
-            onClick={isOpen}
+    <div className="fixed top-6 md:top-8 left-1/2 -translate-x-1/2 z-[50] navbar-pill transition-all duration-300">
+      <div className="pointer-events-auto">
+        {isCollapsed ? (
+          <button
+            onClick={() => setIsCollapsed(false)}
+            className="w-10 h-10 bg-white/90 dark:bg-[#141414]/90 backdrop-blur-md text-primary dark:text-white flex items-center justify-center rounded-xl border border-gray-200 dark:border-white/10 shadow-lg hover:shadow-accent/20 transition-all duration-300 transform active:scale-95"
           >
-            <img src={menu_icon} className="w-[30px] h-auto" />
-          </div>
-        </div>
-      </header>
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.div
-              className="menu_container"
-              variants={item}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "100vh", opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              exit="exit"
-            >
-              <div className="absolute top-10 right-10" onClick={closeMenu}>
-                <img src={close} className="w-[20px] h-auto" />
-              </div>
-              <div className="top-1/4 menu_container">
-                <motion.a
-                  className="antonia hover:text-[#A09A9A]"
-                  style={{ fontSize: "clamp(2em, 4vw, 6em)" }}
-                  onClick={() => {
-                    history("./");
-                    setOpen(false);
-                  }}
-                  initial={{ y: 80, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.8 }}
-                  exit={{
-                    opacity: 0,
-                    y: 90,
-                    transition: {
-                      ease: "easeInOut",
-                      delay: 1,
-                    },
-                  }}
+            <Plus size={20} className="text-accent" />
+          </button>
+        ) : (
+          <nav
+            ref={navRef}
+            className="flex items-center bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl px-2 md:px-3 py-1.5 rounded-2xl border border-accent/30 dark:border-accent/40 gap-1 md:gap-2 shadow-2xl max-w-[92vw] sm:max-w-none overflow-x-auto no-scrollbar scroll-smooth"
+          >
+            {/* Left Items */}
+            <div className="flex items-center">
+              {navItemsLeft.map((item) => (
+                <button
+                  key={item.id}
+                  data-id={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold transition-all duration-300 rounded-xl whitespace-nowrap ${
+                    activeSection === item.id 
+                      ? "bg-accent/10 dark:bg-accent/20 text-accent shadow-sm" 
+                      : "text-gray-500 hover:text-primary dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
+                  }`}
                 >
-                  Home
-                </motion.a>
-                <motion.a
-                  className="antonia hover:text-[#A09A9A]"
-                  style={{ fontSize: "clamp(2em, 4vw, 6em)" }}
-                  onClick={() => {
-                    history("./projects");
-                    setOpen(false);
-                  }}
-                  initial={{ y: 80, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.8 }}
-                  exit={{
-                    opacity: 0,
-                    y: 90,
-                    transition: {
-                      ease: "easeInOut",
-                      delay: 1,
-                    },
-                  }}
-                >
-                  Works
-                </motion.a>
-                <motion.a
-                  className="antonia hover:text-[#A09A9A]"
-                  style={{ fontSize: "clamp(2em, 4vw, 6em)" }}
-                  onClick={() => {
-                    history("./about");
-                    setOpen(false);
-                  }}
-                  initial={{ y: 80, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.7 }}
-                  exit={{
-                    opacity: 0,
-                    y: 90,
-                    transition: {
-                      ease: "easeInOut",
-                      delay: 0.8,
-                    },
-                  }}
-                >
-                  About
-                </motion.a>
-                <motion.a
-                  className="antonia hover:text-[#A09A9A]"
-                  style={{ fontSize: "clamp(2em, 4vw, 6em)" }}
-                  onClick={() => {
-                    history("./contact");
-                    setOpen(false);
-                  }}
-                  initial={{ y: 80, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.6 }}
-                  exit={{
-                    opacity: 0,
-                    y: 90,
-                    transition: {
-                      ease: "easeInOut",
-                      delay: 0.6,
-                    },
-                  }}
-                >
-                  Contact
-                </motion.a>
-              </div>
+                  {item.label}
+                </button>
+              ))}
+            </div>
 
-              <div className="flex space-x-[2em]  mx-auto md:justify-between absolute bottom-5">
-                <div className="flex flex-col space-y-sm">
-                  <p className="text-[0.8em] text-[#B0A47F]">
-                    Contact Information
-                  </p>
-                  <p className="underline text-[1em]">zior.ered1@gmail.com</p>
-                  <p className="underline text-[1em]">+251987370536</p>
-                </div>
-                <div className="flex flex-col space-y-sm">
-                  <p className="text-[0.8em] text-[#B0A47F]">Socials</p>
-                  <div className="flex flex-col md:flex-row gap-5">
-                    <div>
-                      <p className="underline text-[1em] ">Linkedin</p>
-                      <p className="underline text-[1em] ">Instagram</p>
-                    </div>
-                    <div>
-                      <p className="underline text-[1em] ">Facebook</p>
-                      <p className="underline text-[1em] ">Github</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </>
+            {/* Central Toggle Action */}
+            <button 
+              onClick={() => setIsCollapsed(true)}
+              className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center rounded-xl bg-gray-100/50 dark:bg-white/5 text-gray-400 hover:text-accent dark:hover:text-white transition-all mx-1 shrink-0"
+              title="Collapse Navbar"
+            >
+              <X size={16} />
+            </button>
+
+            {/* Right Items */}
+            <div className="flex items-center">
+              {navItemsRight.map((item) => (
+                <button
+                  key={item.id}
+                  data-id={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold transition-all duration-300 rounded-xl whitespace-nowrap ${
+                    activeSection === item.id 
+                      ? "bg-accent/10 dark:bg-accent/20 text-accent shadow-sm" 
+                      : "text-gray-500 hover:text-primary dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            
+            <div className="w-px h-5 bg-accent/20 mx-1 shrink-0" />
+            
+            {/* Language Selection */}
+            <div className="flex items-center gap-1 md:gap-2 px-1 md:px-2 bg-gray-50 dark:bg-white/5 rounded-xl py-0.5 shrink-0">
+               <button 
+                 onClick={changeLang("en")} 
+                 className={`px-2 py-1 text-[9px] md:text-[10px] font-black rounded-lg transition-colors ${i18n.language === 'en' ? 'text-accent' : 'text-gray-400 hover:text-primary dark:hover:text-white'}`}
+               >
+                 EN
+               </button>
+               <button 
+                 onClick={changeLang("am")} 
+                 className={`px-2 py-1 text-[9px] md:text-[10px] font-black rounded-lg transition-colors ${i18n.language === 'am' ? 'text-accent' : 'text-gray-400 hover:text-primary dark:hover:text-white'}`}
+               >
+                 አማ
+               </button>
+            </div>
+
+            {/* Theme Toggle */}
+            <button 
+              onClick={toggleTheme}
+              className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center rounded-xl bg-gray-50 dark:bg-white/5 text-gray-400 hover:text-accent dark:hover:text-white transition-all shrink-0"
+            >
+              {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+            </button>
+          </nav>
         )}
-      </AnimatePresence>
+      </div>
     </div>
   );
-}
+};
 
 export default Navbar;

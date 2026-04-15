@@ -1,12 +1,15 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Page from "./Page";
-import Footer from "../components/Footer";
 import Button from "./Button";
+import Footer from "./Footer";
 import { TranslationContext } from "../App";
+import { ArrowLeft } from "lucide-react";
+import { useLocalizedData } from "../hooks/useLocalizedData";
 
 const Work = ({ projects, id }) => {
   const t = React.useContext(TranslationContext);
+  const { getLocalized } = useLocalizedData();
   const history = useNavigate();
 
   const fp = projects.filter(
@@ -15,125 +18,83 @@ const Work = ({ projects, id }) => {
 
   const filteredProject = fp[0];
 
+  if (!filteredProject) return null;
+
   return (
     <>
-      <Page title={t(filteredProject.title)} />
+      <Page title={filteredProject.title} />
+      <div className="bg-white dark:bg-[#0a0a0a] min-h-screen flex flex-col text-primary dark:text-white transition-colors duration-500 pt-28">
+        <div className="max-w-4xl mx-auto px-6 flex-1 flex flex-col space-y-12 pb-32">
 
-      {/* ****************************************************** */}
+          {/* Back button */}
+          <button
+            onClick={() => {
+              history("/");
+              setTimeout(() => {
+                const projectsSection = document.getElementById("projects");
+                if (projectsSection) {
+                  projectsSection.scrollIntoView({ behavior: "smooth" });
+                }
+              }, 100);
+            }}
+            className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 hover:text-accent dark:hover:text-accent transition duration-200 w-fit cursor-pointer outline-none"
+          >
+            <ArrowLeft size={16} />
+            {t("back") || "Back to Projects"}
+          </button>
 
-      <div className="max-w-[80%] mx-auto mb-10 pt-[8rem] md:pt-[12rem] min-h-[70vh] capitalize overflow-hidden">
-        <div className="flex flex-col md:flex-row space-y-3 justify-center items-between  md:space-x-3 md:justify-between md:items-center">
-          <div>
-            <p className="druk">{filteredProject.id}</p>
-            <h1
-              className="druk leading-tight pt-0"
-              style={{
-                // fontSize: "clamp(3.25em, 3vw, 4em)",
-                fontSize: "clamp(2.5em, 6vw, 4em)",
-                lineHeight: 1,
-              }}
-            >
+          {/* Heading */}
+          <div className="flex flex-col space-y-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-primary dark:text-white tracking-wide helvetica-neue">
               {filteredProject.title}
             </h1>
-          </div>
-          <Link to={filteredProject.src}>
-            <Button text={t("visit")} path="" />
-          </Link>
-        </div>
-
-        <div className="flex flex-col md:flex-row justify-between gap-y-10 mt-10">
-          <div className="w-full">
-            <p className="text-[0.8em] text-[#a0a0a1] uppercase">{t("role")}</p>
-            <hr className="my-3 md:my-8 max-w-[80%] border-t-[0.1em]" />
-            <p className="text-[0.9em] text-[#1c1d20]">
-              {filteredProject.service}
+            <p className="text-[#333] dark:text-gray-300 text-sm md:text-base leading-relaxed max-w-3xl">
+              {getLocalized(filteredProject.context)}
             </p>
           </div>
-          <div className="w-full">
-            <p className="text-[0.8em] text-[#a0a0a1] uppercase">{t("loc")}</p>
-            <hr className="my-3 md:my-8 max-w-[80%] border-t-[0.1em]" />
-            <p className="text-[0.9em] text-[#1c1d20]">
-              {filteredProject.location}
+
+          {/* Hero Thumbnail */}
+          <div className="w-full rounded-2xl overflow-hidden shadow-2xl border border-accent/30 dark:border-accent/20">
+            <img src={filteredProject.img1} className="w-full h-auto object-cover" alt="Primary Screenshot" />
+          </div>
+
+          {/* Buttons */}
+          <div className="flex flex-row gap-4 pt-2 flex-wrap">
+            <a href={filteredProject.github || "https://github.com/zioredd"} target="_blank" rel="noreferrer">
+              <Button text="GitHub" path="" />
+            </a>
+            <a href={filteredProject.src} target="_blank" rel="noreferrer">
+              <Button text={t("visit") || "Live Site"} path="" />
+            </a>
+          </div>
+
+          {/* Details Section */}
+          <div className="flex flex-col space-y-5 pt-8 max-w-3xl border-t border-accent/20">
+            <h2 className="text-xl font-bold text-primary dark:text-white helvetica-neue">
+              {t("why-header") || "Project Focus"} {filteredProject.title}
+            </h2>
+            <p className="text-[#333] dark:text-gray-300 text-sm leading-relaxed font-medium">
+               {getLocalized(filteredProject.responsive)}
             </p>
           </div>
-          <div className="w-full">
-            <p className="text-[0.8em] text-[#a0a0a1] uppercase">
-              {t("yeargen")}
-            </p>
-            <hr className="my-3 md:my-8 max-w-[80%] border-t-[0.1em]" />
-            <p className="text-[0.9em] text-[#1c1d20]">
-              {filteredProject.year}
-            </p>
+
+          {/* More Screenshots */}
+          <div className="flex flex-col space-y-8 pt-10">
+            <h2 className="text-xl font-bold text-primary dark:text-white helvetica-neue mb-0">
+              {t("screens") || "Visuals"}
+            </h2>
+            <div className="flex flex-col space-y-16">
+              {[filteredProject.img2, filteredProject.img3, filteredProject.img4].map((img, idx) => (
+                <div key={idx} className="w-full overflow-hidden border border-accent/20 shadow-xl rounded-2xl bg-gray-50 dark:bg-white/5">
+                  <img src={img} className="w-full h-auto object-cover" alt={`Screenshot ${idx + 2}`} />
+                </div>
+              ))}
+            </div>
           </div>
+
         </div>
+        <Footer />
       </div>
-
-      {/* ****************************************************** */}
-
-      <img
-        src={filteredProject.img1}
-        className="md:w-[80vw] mx-auto h-auto md:rounded-xl"
-      />
-
-      {/* ****************************************************** */}
-
-      <div className="mt-[4em] md:mt-[10em] space-y-6">
-        <div className="flex space-x-6 md:space-x-10 max-w-[90%] mx-auto">
-          <h1 className="antonia text-[20px] uppercase">
-            {filteredProject["context"].title}
-          </h1>
-          <p className=" md:max-w-[50ch] capitalize antonia">
-            {filteredProject["context"].detail}
-          </p>
-        </div>
-        <img
-          src={filteredProject.img2}
-          className="max-w-[100%] md:max-w-[60vw] ml-auto h-auto mb-[10rem]"
-        />
-      </div>
-
-      {/* ****************************************************** */}
-
-      <div className="mt-[5em] md:mt-[10em] space-y-6 max-w-[95%] ml-auto">
-        <div className="flex space-x-6 md:space-x-10 max-w-[90%] justify-end">
-          <h1 className="antonia text-[20px] uppercase">
-            {filteredProject["responsive"].title}
-          </h1>
-          <p className=" md:max-w-[50ch] capitalize antonia">
-            {filteredProject["responsive"].detail}
-          </p>
-        </div>
-        <div className="flex flex-col sm:flex-row max-w-[80%] mx-auto space-x-20 space-y-5">
-          <img
-            src={filteredProject.img3}
-            className="max-w-[60%] sm:max-w-[30%] h-auto  rotate-12"
-          />
-          <img
-            src={filteredProject.img4}
-            className="max-w-[60%] sm:max-w-[30%] h-auto "
-          />
-        </div>
-      </div>
-
-      {/* ****************************************************** */}
-
-      <div className="max-w-[80%] mb-[2.5rem] md:mb-[5rem] mt-[3em] md:mt-[5em] mx-auto flex justify-end">
-        {id < projects.length && (
-          <Button
-            text={t("next-project")}
-            path={`/projects/0${parseInt(filteredProject.id) + 1}`}
-          />
-        )}
-        {id >= projects.length && (
-          <div className="">
-            <Button
-              text={t("prev-project")}
-              path={`/projects/0${parseInt(filteredProject.id) - 1}`}
-            />
-          </div>
-        )}
-      </div>
-      <Footer />
     </>
   );
 };

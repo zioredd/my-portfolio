@@ -9,12 +9,14 @@ const Page = ({ title }) => {
   const { isActive, setIsActive } = React.useContext(ButtonContext);
 
   useEffect(() => {
+    document.body.classList.add("loading");
     (async () => {
       setTimeout(() => {
         setIsLoading(false);
+        document.body.classList.remove("loading");
         document.body.style.cursor = "default";
         window.scrollTo(0, 0);
-      }, 2000);
+      }, 1000);
     })();
   }, []);
 

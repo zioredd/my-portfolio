@@ -9,7 +9,7 @@ const Clients = () => {
   const t = React.useContext(TranslationContext);
   return (
     <>
-      <div className="flex flex-col items-center  max-w-[80%] md:max-w-[60%] mx-auto mb-[5em] mt-[4em]">
+      <div className="flex flex-col items-center max-w-4xl w-full px-4 mx-auto mb-[5em] mt-[4em]">
         <h1
           className="raleway text-[13px] text-[#5C6063] my-[3em] text-center"
           style={{ letterSpacing: "6px" }}

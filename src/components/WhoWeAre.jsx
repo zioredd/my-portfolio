@@ -1,27 +1,22 @@
 import React from "react";
-import { TranslationContext } from "../App";
 
 const WhoWeAre = () => {
-  const t = React.useContext(TranslationContext);
   return (
-    <>
-      {/* <div className="flex flex-col justify-end items-center min-h-[50vh] w-screen bg-[#EDEAE0] space-y-4"> */}
-      <div className="flex flex-col justify-center items-center min-h-[100vh] w-screen bg-[#F3F1EB] space-y-4 relative">
-        <h2
-          className="max-w-[90%] md:max-w-[50%] mx-auto text-center py-10 capitalize"
-          style={{ fontSize: "clamp(1.5em, 3vw, 3em)" }}
-        >
-          {t("who")}
-        </h2>
-        <p className="max-w-[90%] md:max-w-[50%] mx-auto text-center capitalize">
-          {t("who_description")}
-        </p>
-        <div className="absolute bottom-0 left-0 right-0 flex flex-col justify-center items-center space-y-2">
-          <div className="w-px h-10 bg-black"></div>
-          <p className="uppercase p-4">{t("sm")}</p>
+    <section className="flex flex-col justify-center items-center pt-4 pb-24 w-screen bg-[#F3F1EB]">
+      <div className="w-[80vw] mx-auto flex flex-col items-center">
+        <h3 className="text-[#B0A47F] text-[3em] avenir font-bold mb-8 text-center">
+          About Me
+        </h3>
+        <div className="max-w-4xl space-y-6 text-center text-lg md:text-xl text-[#333] leading-relaxed">
+          <p>
+            Hello, I'm Zior Ezedin, a Machine Learning Engineer and Full Stack Developer with 5 years of experience in machine learning and artificial intelligence, alongside over 6 years of expertise in full stack development.
+          </p>
+          <p>
+            My journey began with a fascination for building innovative digital solutions, leading me to create user-friendly products with seamless interfaces. I specialize in leveraging machine learning to design intelligent, robust, and effective neural models that solve complex problems in real world applications.
+          </p>
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

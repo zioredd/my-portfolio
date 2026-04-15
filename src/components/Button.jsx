@@ -3,70 +3,95 @@ import { useNavigate } from "react-router-dom";
 import downright from "../assets/images/down-right.png";
 import goldarrow from "../assets/images/gold-arrow.png";
 
-const Button = ({ text, path }) => {
-  const history = useNavigate();
+const Button = ({ text, path, href, onClick, className = "" }) => {
+  const navigate = useNavigate();
   const [btnHovered, setBtnHovered] = useState(false);
 
-  const [textColor, setTextColor] = useState("#00211B");
+  // Common classes to match the 'My Works' button exactly
+  const baseClasses = `
+    uppercase h-[2.4em] w-fit px-8 antolia 
+    flex justify-center items-center transition duration-300 
+    border-[#B0A47F] border-[1px] rounded-full 
+    text-[0.75em] font-bold tracking-wide whitespace-nowrap
+    ${btnHovered 
+      ? "bg-[#00211B] dark:bg-white text-white dark:text-[#0a0a0a] scale-y-[0.9]" 
+      : "bg-transparent text-[#00211B] dark:text-gray-100"}
+    ${className}
+  `.replace(/\s+/g, ' ').trim();
 
+  const content = (
+    <span className="flex space-x-1.5 items-center">
+      <p>{text}</p>
+      <img 
+        src={btnHovered ? goldarrow : downright} 
+        alt="" 
+        className="w-[18px] h-[18px] duration-300" 
+      />
+    </span>
+  );
+
+  const handleInteraction = (e) => {
+    if (onClick) {
+      onClick(e);
+      return;
+    }
+    if (href) return; // Standard <a> behavior
+    if (path) {
+      if (path === "download-cv") {
+        // Special case handled by <a> in Download state or we can handle here
+        return;
+      }
+      navigate(path);
+    }
+  };
+
+  // Special case: Download CV
   if (path === "download-cv") {
     return (
       <a
         href="/cv.pdf"
         download
-        onMouseEnter={() => {
-          setBtnHovered(true);
-          setTextColor("white");
-        }}
-        onMouseLeave={() => {
-          setBtnHovered(false);
-          setTextColor("#00211B");
-        }}
-        className={`uppercase h-[3.2em] w-[13em] text-[#00211B] px-1 antolia flex justify-center items-center  transition duration-300 hover:bg-[#00211B] hover:text-white hover:border-none border border-[#B0A47F] border-[2px] rounded-full ${
-          btnHovered && "transform scale-y-75"
-        }`}
-        style={{ color: textColor, textDecoration: "none" }}
+        onMouseEnter={() => setBtnHovered(true)}
+        onMouseLeave={() => setBtnHovered(false)}
+        className={baseClasses}
+        style={{ textDecoration: "none" }}
       >
-        <span className="flex space-x-2">
-          <p>{text}</p>
-        </span>
+        {content}
+      </a>
+    );
+  }
+
+  // Handle Anchor links (e.g., #projects)
+  if (href) {
+    return (
+      <a
+        href={href}
+        onClick={(e) => {
+          if (href.startsWith("#")) {
+            e.preventDefault();
+            document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+          }
+          handleInteraction(e);
+        }}
+        onMouseEnter={() => setBtnHovered(true)}
+        onMouseLeave={() => setBtnHovered(false)}
+        className={baseClasses}
+        style={{ textDecoration: "none" }}
+      >
+        {content}
       </a>
     );
   }
 
   return (
-    <>
-      <button
-        onMouseEnter={() => {
-          setBtnHovered(true);
-          setTextColor("white");
-        }}
-        onMouseLeave={() => {
-          setBtnHovered(false);
-          setTextColor("#00211B");
-        }}
-        onClick={() => history(path)}
-        type="submit"
-        value="Send"
-        className={`uppercase h-[3.2em] w-[13em] text-[#00211B] px-1 antolia flex justify-center items-center  transition duration-300 hover:bg-[#00211B] hover:text-white hover:border-none border border-[#B0A47F] border-[2px] rounded-full ${
-          btnHovered && "transform scale-y-75"
-        }`}
-        style={{ color: textColor }}
-      >
-        <span className="flex space-x-2">
-          <p
-            className={`text-${textColor} text-[0.9em] font-bold flex items-center`}
-          >
-            {text}
-          </p>
-          {btnHovered ? (
-            <img src={goldarrow} className="w-[30px] h-[30px] duration-300" />
-          ) : (
-            <img src={downright} className="w-[30px] h-[30px] duration-300" />
-          )}
-        </span>
-      </button>
-    </>
+    <button
+      onMouseEnter={() => setBtnHovered(true)}
+      onMouseLeave={() => setBtnHovered(false)}
+      onClick={handleInteraction}
+      className={baseClasses}
+    >
+      {content}
+    </button>
   );
 };
 
