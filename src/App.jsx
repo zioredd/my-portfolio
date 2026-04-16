@@ -45,10 +45,10 @@ export const ThemeContext = React.createContext();
 function App() {
   const { t } = useTranslation();
   const location = useLocation();
-  const [theme, setTheme] = React.useState(localStorage.getItem("theme") || "light");
+  const [theme, setTheme] = React.useState(localStorage.getItem("theme") || "dark");
 
   const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
+    const newTheme = theme === "dark" ? "light" : "dark";
     console.log("Switching theme to:", newTheme);
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);

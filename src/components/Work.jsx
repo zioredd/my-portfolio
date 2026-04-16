@@ -23,7 +23,7 @@ const Work = ({ projects, id }) => {
   return (
     <>
       <Page title={filteredProject.title} />
-      <div className="bg-white dark:bg-[#0a0a0a] min-h-screen flex flex-col text-primary dark:text-white transition-colors duration-500 pt-28">
+      <div className="bg-white dark:bg-[#0a0a0a] min-h-screen flex flex-col text-primary dark:text-white transition-colors duration-500 pt-12 md:pt-28">
         <div className="max-w-4xl mx-auto px-6 flex-1 flex flex-col space-y-12 pb-32">
 
           {/* Back button */}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import downright from "../assets/images/down-right.png";
 import goldarrow from "../assets/images/gold-arrow.png";
+import { portfolioData } from "../data/portfolioData";
 
 const Button = ({ text, path, href, onClick, className = "" }) => {
   const navigate = useNavigate();
@@ -37,20 +38,18 @@ const Button = ({ text, path, href, onClick, className = "" }) => {
     }
     if (href) return; // Standard <a> behavior
     if (path) {
-      if (path === "download-cv") {
-        // Special case handled by <a> in Download state or we can handle here
-        return;
-      }
+      if (path === "download-cv") return;
       navigate(path);
     }
   };
 
-  // Special case: Download CV
+  // Special case: Dynamic CV Link (opens in new tab)
   if (path === "download-cv") {
     return (
       <a
-        href="/cv.pdf"
-        download
+        href={portfolioData.about.cv}
+        target="_blank"
+        rel="noreferrer"
         onMouseEnter={() => setBtnHovered(true)}
         onMouseLeave={() => setBtnHovered(false)}
         className={baseClasses}

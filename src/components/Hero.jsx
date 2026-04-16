@@ -12,25 +12,26 @@ const Hero = () => {
   const { about } = portfolioData;
 
   return (
-    <div id="hero" className="flex justify-center bg-white dark:bg-[#0a0a0a] pt-24 md:pt-32 pb-12 md:pb-16 px-4 transition-colors duration-500">
+    <div id="hero" className="flex justify-center bg-white dark:bg-[#0a0a0a] pt-16 md:pt-32 pb-12 md:pb-16 px-4 transition-colors duration-500">
       <div className="max-w-4xl w-full flex flex-col">
 
         {/* Profile Card Section */}
         <div className="flex flex-col md:flex-row gap-8 items-center md:items-center justify-between text-center md:text-left">
 
-          <div className="flex flex-col sm:flex-row gap-6 items-center">
-            {/* Profile Image Wrapper */}
-            <div className="w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-2xl overflow-hidden border-[2px] border-accent dark:border-accent/40 shadow-xl transition-transform duration-500 hover:scale-105">
-              <img
-                src="/my-profile-pic.png"
-                alt={about.name}
-                className="w-full h-full object-cover object-top grayscale transition-all duration-500 hover:grayscale-0"
-              />
+          <div className="flex flex-col sm:flex-row gap-8 items-center">
+            
+            {/* Standard Profile Image for all views */}
+            <div className="w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-2xl overflow-hidden border-2 border-accent dark:border-accent/40 shadow-xl transition-all duration-500 hover:scale-105 group">
+               <img
+                  src="/my-profile-pic.png"
+                  alt={about.name}
+                  className="w-full h-full object-cover object-top grayscale transition-all duration-500 group-hover:grayscale-0"
+                />
             </div>
 
             {/* Info Section */}
             <div className="flex flex-col space-y-2 items-center md:items-start">
-              <h1 className="helvetica-neue text-3xl md:text-4xl font-bold tracking-tight text-primary dark:text-white">
+              <h1 className="helvetica-neue text-2xl md:text-3xl font-bold tracking-tight text-primary dark:text-white">
                 {about.name}
               </h1>
               <p className="text-base md:text-xl text-gray-600 dark:text-gray-400 font-medium leading-tight max-w-xs md:max-w-none">

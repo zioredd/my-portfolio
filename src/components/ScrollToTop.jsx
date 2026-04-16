@@ -28,7 +28,7 @@ const ScrollToTop = () => {
 
   return (
     <div
-      className={`fixed bottom-10 right-10 md:bottom-12 md:right-12 z-[999] transition-all duration-300 ${
+      className={`fixed bottom-20 right-6 md:bottom-12 md:right-12 z-[999] transition-all duration-300 ${
         isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-50 pointer-events-none"
       }`}
     >
