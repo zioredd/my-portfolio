@@ -1,0 +1,266 @@
+import { lazy } from "react";
+
+// Every claim here comes from the two CVs. `Machine` is the interactive piece,
+// loaded only when it is about to be seen.
+export const WORK = [
+  {
+    slug: "baltena",
+    title: "Baltena",
+    layer: "surface",
+    kind: "software",
+    year: "2026",
+    ground: "#7c1d12",
+    text: "#fff4df",
+    Machine: lazy(() => import("../machines/jar/SpiceJar.jsx")),
+    role: { en: "Sole developer, freelance, for a Canadian client", am: "ብቸኛ አልሚ፣ ፍሪላንስ፣ ለካናዳዊ ደንበኛ" },
+    line: {
+      en: "An online store for Ethiopian spice blends, in three languages, with Canadian tax done properly.",
+      am: "ለኢትዮጵያ ቅመሞች የመስመር ላይ ሱቅ፤ በሦስት ቋንቋዎች፣ የካናዳን ታክስ በትክክል የሚያሰላ።",
+    },
+    try: { en: "Fill the jar. Then change the province, or buy the last bag of mitmita.", am: "ማሰሮውን ይሙሉ። ከዚያ ክፍለ ሀገሩን ይቀይሩ ወይም የመጨረሻውን ሚጥሚጣ ይግዙ።" },
+    hard: {
+      en: "The shopfront looks simple. Behind it, each province has its own sales tax, groceries have none, delivery changes with distance, and a bundle can only be sold while every item inside it is in stock.",
+      am: "ሱቁ ቀላል ይመስላል። ከጀርባው ግን እያንዳንዱ ክፍለ ሀገር የራሱ የሽያጭ ታክስ አለው፣ የምግብ ሸቀጦች ታክስ የላቸውም፣ የማድረሻ ዋጋ በርቀት ይለያያል፣ ጥቅልም የሚሸጠው በውስጡ ያሉት ሁሉ ሲኖሩ ብቻ ነው።",
+    },
+    built: {
+      en: [
+        "A storefront in English, French and Amharic, with catalogue, cart, Stripe checkout, customer accounts and order tracking.",
+        "GST, HST and provincial taxes with groceries zero-rated, plus local delivery, flat-rate zones, free shipping over a threshold and pickup.",
+        "Bundles that draw stock from each item inside them.",
+        "Order, shipment and password emails, and an endpoint that gives signed-in customers their tracking numbers.",
+        "Deployment from an infrastructure-as-code blueprint, with type checks, integration tests and builds on every push.",
+      ],
+      am: [
+        "በእንግሊዝኛ፣ በፈረንሳይኛ እና በአማርኛ የሚሠራ ሱቅ፤ ከምርት ዝርዝር፣ ቅርጫት፣ የStripe ክፍያ፣ የደንበኛ መለያ እና የትዕዛዝ ክትትል ጋር።",
+        "GST፣ HST እና የክፍለ ሀገር ታክሶች፣ የምግብ ሸቀጦች ያለ ታክስ፤ የአካባቢ ማድረስ፣ ቋሚ ዋጋ ያላቸው ዞኖች፣ ከተወሰነ መጠን በላይ ነፃ ማድረስ እና በአካል መውሰድ።",
+        "በውስጣቸው ካለው እያንዳንዱ ዕቃ ክምችት የሚቀንሱ ጥቅሎች።",
+        "የትዕዛዝ፣ የማድረስ እና የይለፍ ቃል ኢሜይሎች፣ እንዲሁም ለገቡ ደንበኞች የመከታተያ ቁጥር የሚሰጥ API።",
+        "በኮድ የተገለጸ የመሠረተ ልማት ዝርጋታ፤ በእያንዳንዱ ለውጥ ላይ የታይፕ ምርመራ፣ የውህደት ፈተና እና ግንባታ።",
+      ],
+    },
+    stack: "TypeScript, Medusa v2, Next.js, React, Payload CMS, PostgreSQL, Redis, Stripe, Turborepo, Docker, Render, Vercel, GitHub Actions",
+    link: "https://baltena.vercel.app/en",
+  },
+  {
+    slug: "zeytun",
+    title: "Zeytun",
+    layer: "surface",
+    kind: "software",
+    year: { en: "since 2025", am: "ከ2025 ጀምሮ" },
+    ground: "var(--chalk)",
+    text: "var(--ink)",
+    Machine: lazy(() => import("../machines/studio/Studio.jsx")),
+    role: { en: "Founder and full-stack developer", am: "መሥራች እና ሙሉ-ስታክ አልሚ" },
+    line: {
+      en: "A platform that turns a few words into finished images: thumbnails, certificates, posters and link previews.",
+      am: "ጥቂት ቃላትን ወደ ተጠናቀቁ ምስሎች የሚቀይር መድረክ፦ ትንንሽ ምስሎች፣ የምስክር ወረቀቶች፣ ፖስተሮች እና የሊንክ ቅድመ እይታዎች።",
+    },
+    try: { en: "Put your own words in and take the file with you.", am: "የራስዎን ቃላት ያስገቡ እና ፋይሉን ይውሰዱ።" },
+    hard: {
+      en: "Type is unpredictable. A template has to hold a two-letter name and a sixty-letter one, in any script, and still look like somebody designed it.",
+      am: "ጽሑፍ አይገመትም። አንድ ንድፍ ባለ ሁለት ፊደል ስምንም ባለ ስድሳ ፊደል ስምንም፣ በማንኛውም ፊደል፣ ይዞ አሁንም ሰው የነደፈው መምሰል አለበት።",
+    },
+    built: {
+      en: [
+        "Dynamic generation of thumbnails, templates, certificates and Open Graph images.",
+        "Server-side drawing with Skia behind an Express service.",
+        "A Next.js app on PostgreSQL with Prisma, and sign-in through OpenID Connect.",
+      ],
+      am: [
+        "ትንንሽ ምስሎችን፣ ንድፎችን፣ የምስክር ወረቀቶችን እና የOpen Graph ምስሎችን በራስ-ሰር መፍጠር።",
+        "በExpress አገልግሎት ላይ በSkia በሰርቨር በኩል መሳል።",
+        "በPostgreSQL እና Prisma ላይ የተሠራ የNext.js መተግበሪያ፣ በOpenID Connect መግቢያ።",
+      ],
+    },
+    stack: "Next.js, TypeScript, PostgreSQL, Prisma, Skia, Express, OIDC",
+  },
+  {
+    slug: "payconfirm",
+    title: "PayConfirm",
+    layer: "services",
+    kind: "software",
+    year: { en: "since 2026", am: "ከ2026 ጀምሮ" },
+    ground: "var(--rose)",
+    text: "var(--ink)",
+    Machine: lazy(() => import("../machines/verify/Verify.jsx")),
+    role: { en: "Co-founder and full-stack developer, in a team of three", am: "ተባባሪ መሥራች እና ሙሉ-ስታክ አልሚ፣ በሦስት ሰዎች ቡድን" },
+    line: {
+      en: "Cafés and restaurants scan a customer's payment reference to confirm the money arrived. The same receipt never works twice.",
+      am: "ካፌዎች እና ሬስቶራንቶች የደንበኛውን የክፍያ ቁጥር ስካን አድርገው ገንዘቡ መድረሱን ያረጋግጣሉ። አንድ ደረሰኝ ሁለት ጊዜ አይሠራም።",
+    },
+    try: { en: "Have two waiters scan one receipt. Then switch the claim off and do it again.", am: "ሁለት አስተናጋጆች አንድ ደረሰኝ ስካን ያድርጉ። ከዚያ መያዣውን አጥፍተው እንደገና ይሞክሩ።" },
+    hard: {
+      en: "A screenshot of a transfer proves nothing, and a real one can be shown to two waiters in the same minute. The answer has to be right even when both ask at once.",
+      am: "የዝውውር ስክሪንሾት ምንም አያረጋግጥም፤ እውነተኛውም ቢሆን በአንድ ደቂቃ ውስጥ ለሁለት አስተናጋጆች ሊታይ ይችላል። ሁለቱም በአንዴ ቢጠይቁ እንኳ መልሱ ትክክል መሆን አለበት።",
+    },
+    built: {
+      en: [
+        "The owner and manager dashboard for accounts with several businesses, with role-based pages.",
+        "Sign-up from National ID check to Chapa subscription payment.",
+        "Analytics where every chart and row opens the exact payments behind it: hourly revenue against last week, success rates, rankings by branch and waiter.",
+        "A payments page with URL-synced filters, totals, verification history for each payment and CSV export.",
+        "Server-side sign-out, automatic sign-out when idle, and an internal console for growth, usage and reliability.",
+      ],
+      am: [
+        "ብዙ ንግዶች ላሏቸው ባለቤቶች እና ሥራ አስኪያጆች ዳሽቦርድ፣ በኃላፊነት ላይ የተመሠረቱ ገጾች ያሉት።",
+        "ከብሔራዊ መታወቂያ ማረጋገጫ እስከ የቻፓ የደንበኝነት ክፍያ ያለው የምዝገባ ሂደት።",
+        "እያንዳንዱ ገበታ እና ረድፍ ከጀርባው ያሉትን ክፍያዎች የሚከፍትበት ትንታኔ፦ የሰዓት ገቢ ካለፈው ሳምንት ጋር፣ የስኬት መጠን፣ የቅርንጫፍ እና የአስተናጋጅ ደረጃ።",
+        "ከURL ጋር የተመሳሰሉ ማጣሪያዎች፣ ድምሮች፣ የእያንዳንዱ ክፍያ የማረጋገጫ ታሪክ እና CSV ማውረጃ ያለው የክፍያዎች ገጽ።",
+        "በሰርቨር በኩል መውጣት፣ ያለ እንቅስቃሴ ሲቆይ በራስ-ሰር መውጣት፣ እና ለዕድገት፣ አጠቃቀም እና አስተማማኝነት የውስጥ ኮንሶል።",
+      ],
+    },
+    stack: "TypeScript, React, Vite, Tailwind CSS, Python, FastAPI, PostgreSQL, Flutter, pnpm workspaces, GitHub Actions",
+  },
+  {
+    slug: "artopia",
+    title: "Artopia",
+    layer: "services",
+    kind: "software",
+    year: "2025–26",
+    ground: "#ffffff",
+    text: "var(--ink)",
+    Machine: lazy(() => import("../machines/escrow/Escrow.jsx")),
+    role: { en: "Full-stack developer, in a team of two", am: "ሙሉ-ስታክ አልሚ፣ በሁለት ሰዎች ቡድን" },
+    line: {
+      en: "A marketplace where artists sell original work at home and abroad. The money waits until the painting arrives.",
+      am: "ሠዓሊዎች ዋና ሥራዎቻቸውን በአገር ውስጥ እና በውጭ የሚሸጡበት ገበያ። ሥዕሉ እስኪደርስ ገንዘቡ ይጠብቃል።",
+    },
+    try: { en: "Buy it, then try to withdraw before it's delivered.", am: "ይግዙት፣ ከዚያ ከመድረሱ በፊት ገንዘቡን ለማውጣት ይሞክሩ።" },
+    hard: {
+      en: "The buyer is in one country and the painting in another. Neither side should have to trust the other, in two currencies, through two payment providers, including when something goes wrong.",
+      am: "ገዢው በአንድ አገር፣ ሥዕሉ በሌላ አገር ነው። በሁለት ገንዘቦች እና በሁለት የክፍያ አቅራቢዎች፣ ችግር ሲፈጠርም ጭምር፣ አንዱ ሌላውን ማመን እንዲያስፈልገው መሆን የለበትም።",
+    },
+    built: {
+      en: [
+        "A NestJS API with more than 20 feature modules and over 50 data models, from artworks and checkout to disputes and withdrawals.",
+        "Checkout and refunds in birr through Chapa and dollars through PayPal, with a seller ledger that holds earnings until delivery is confirmed.",
+        "Sign-in with email, Google, one-time codes and two-factor, plus role-based access.",
+        "FedEx tracking kept current by a scheduled job, and event-driven emails.",
+        "The React storefront and the Next.js admin dashboard, all in Docker, shipped to AWS from GitHub Actions.",
+      ],
+      am: [
+        "ከ20 በላይ ሞጁሎች እና ከ50 በላይ የዳታ ሞዴሎች ያሉት የNestJS API፤ ከሥዕሎች እና ክፍያ እስከ ቅሬታ እና ገንዘብ ማውጣት።",
+        "በቻፓ በብር እና በPayPal በዶላር ክፍያ እና ተመላሽ፤ መድረሱ እስኪረጋገጥ የሻጩን ገቢ የሚይዝ መዝገብ።",
+        "በኢሜይል፣ በGoogle፣ በአንድ ጊዜ ኮድ እና በሁለት-ደረጃ ማረጋገጫ መግቢያ፣ እንዲሁም በኃላፊነት ላይ የተመሠረተ ፈቃድ።",
+        "በጊዜ ሰሌዳ የሚታደስ የFedEx ክትትል እና በክስተት የሚላኩ ኢሜይሎች።",
+        "የReact ሱቅ እና የNext.js አስተዳዳሪ ዳሽቦርድ፤ ሁሉም በDocker፣ ከGitHub Actions ወደ AWS የሚላኩ።",
+      ],
+    },
+    stack: "TypeScript, NestJS, PostgreSQL, Prisma, React, Next.js, TanStack Query, Tailwind CSS, Docker, AWS (EC2, ECR, S3), GitHub Actions",
+    link: "https://cherenet.arthopia.com.et/",
+  },
+  {
+    slug: "star-ride",
+    title: "Star Ride",
+    layer: "data",
+    kind: "software",
+    year: "2024",
+    ground: "var(--ink)",
+    text: "var(--chalk)",
+    bleed: true,
+    Machine: lazy(() => import("../machines/dispatch/Dispatch.jsx")),
+    role: { en: "Backend developer, Addis Ababa", am: "የባክኤንድ አልሚ፣ አዲስ አበባ" },
+    line: {
+      en: "The backend of a ride-hailing service. Every request asks the same question: who is nearest, right now?",
+      am: "የትራንስፖርት ጥሪ አገልግሎት ባክኤንድ። እያንዳንዱ ጥያቄ አንድ ነገር ይጠይቃል፦ አሁን ማን ይቀርባል?",
+    },
+    try: { en: "Call a ride, then put 8,000 drivers on the road and call another.", am: "ጉዞ ይጥሩ፣ ከዚያ 8,000 ሾፌሮችን በመንገድ ላይ አድርገው እንደገና ይጥሩ።" },
+    hard: {
+      en: "Drivers never stop moving, so the data is out of date as soon as it's written. Checking every driver for every rider would work on day one and fall over on a busy Friday.",
+      am: "ሾፌሮች መንቀሳቀስ አያቆሙም፣ ስለዚህ ዳታው እንደተጻፈ ጊዜው ያልፍበታል። ለእያንዳንዱ ተሳፋሪ ሁሉንም ሾፌር ማየት በመጀመሪያው ቀን ይሠራል፣ በተጨናነቀ ዓርብ ግን ይወድቃል።",
+    },
+    built: {
+      en: [
+        "Geolocation and real-time tracking over WebSockets.",
+        "Ride matching on PostGIS and Redis.",
+        "Pricing and payment modules.",
+      ],
+      am: ["በWebSocket የአካባቢ መለየት እና የቀጥታ ክትትል።", "በPostGIS እና Redis ላይ የጉዞ ማዛመድ።", "የዋጋ እና የክፍያ ሞጁሎች።"],
+    },
+    stack: "PostGIS, Redis, WebSockets",
+  },
+  {
+    slug: "moses",
+    title: { en: "MOSES reductions", am: "የMOSES ቅነሳዎች" },
+    layer: "models",
+    kind: "ai",
+    year: "2024–25",
+    ground: "var(--flame)",
+    text: "var(--ink)",
+    Machine: lazy(() => import("../machines/reducer/Reducer.jsx")),
+    role: { en: "Machine learning engineer, iCog Labs", am: "የማሽን ለርኒንግ መሐንዲስ፣ iCog Labs" },
+    line: {
+      en: "MOSES evolves small programs and keeps the ones that work. Reduction strips each one down so the search never pays for the same idea twice.",
+      am: "MOSES ትንንሽ ፕሮግራሞችን ያዳብራል፣ የሚሠሩትንም ያስቀራል። ቅነሳ እያንዳንዱን ያሳጥራል፣ ፍለጋው ለአንድ ሐሳብ ሁለት ጊዜ እንዳይከፍል።",
+    },
+    try: { en: "Reduce an expression step by step, or type your own.", am: "አገላለጹን ደረጃ በደረጃ ያሳጥሩ ወይም የራስዎን ይጻፉ።" },
+    hard: {
+      en: "Evolved programs fill up with clutter: double negatives, repeated clauses, branches that can't matter. Cleaning them must never change what they compute, and it has to be cheap enough to do constantly.",
+      am: "በዝግመት የተፈጠሩ ፕሮግራሞች በማይረባ ነገር ይሞላሉ፦ ድርብ አሉታዎች፣ የተደጋገሙ ክፍሎች፣ ለውጥ የማያመጡ ቅርንጫፎች። ማጽዳቱ የሚያሰሉትን ፈጽሞ መቀየር የለበትም፣ ሁልጊዜ ለማድረግም ርካሽ መሆን አለበት።",
+    },
+    built: {
+      en: [
+        "MOSES compiler reductions for symbolic reasoning tools, in the Hyperon and MeTTa ecosystem.",
+        "Non-deterministic features in MeTTa, for a 35% gain in execution speed.",
+        "Hyperon tooling for AGI research, and Rust modules integrated with MeTTa.",
+        "As an intern before that, contributions to Hyperon, MOSES and OpenPsi.",
+      ],
+      am: [
+        "ለምልክታዊ አመክንዮ መሣሪያዎች የMOSES ኮምፓይለር ቅነሳዎች፣ በHyperon እና MeTTa ሥነ-ምህዳር ውስጥ።",
+        "በMeTTa ውስጥ non-deterministic ባህሪያት፣ በአፈጻጸም ፍጥነት 35% መሻሻል ያስገኙ።",
+        "ለAGI ምርምር የHyperon መሣሪያዎች፣ እና ከMeTTa ጋር የተዋሃዱ የRust ሞጁሎች።",
+        "ከዚያ በፊት በተለማማጅነት ለHyperon፣ MOSES እና OpenPsi አስተዋፅዖ።",
+      ],
+    },
+    stack: "MeTTa, Hyperon, Rust, Python",
+  },
+  {
+    slug: "benchmarks",
+    title: { en: "Testing the models", am: "ሞዴሎችን መፈተን" },
+    layer: "models",
+    kind: "ai",
+    year: { en: "since 2024", am: "ከ2024 ጀምሮ" },
+    ground: "var(--rose)",
+    text: "var(--ink)",
+    Machine: lazy(() => import("../machines/benchmark/Benchmark.jsx")),
+    role: { en: "Model trainer and evaluator for Shipd, Turing and Revelo", am: "ለShipd፣ Turing እና Revelo የሞዴል አሠልጣኝ እና ገምጋሚ" },
+    line: {
+      en: "I write exams for leading AI models: the data, the task and a hidden test that can't be bluffed.",
+      am: "ግንባር ቀደም የAI ሞዴሎች የሚቀመጡባቸውን ፈተናዎች እጽፋለሁ፦ ዳታው፣ ሥራው እና ሊታለፍ የማይችል የተደበቀ ፈተና።",
+    },
+    try: { en: "Fit the curve as tightly as you like. Then meet the points you weren't shown.", am: "መስመሩን በፈለጉት መጠን ያስተካክሉ። ከዚያ ያልታዩዎትን ነጥቦች ይገናኙ።" },
+    hard: {
+      en: "A model can look brilliant on what it has seen. A useful benchmark has to separate understanding from memory, score itself without a person in the loop, and hold up against a very clever test-taker.",
+      am: "ሞዴል ባየው ነገር ላይ ድንቅ ሊመስል ይችላል። ጠቃሚ ፈተና መረዳትን ከማስታወስ መለየት፣ ያለ ሰው ራሱን ማረም እና በጣም ብልህ ተፈታኝን መቋቋም አለበት።",
+    },
+    built: {
+      en: [
+        "Shipd, Project Eris: machine learning challenges with their own dataset, task description and automated scoring.",
+        "Shipd, Project Olympus: long coding challenges with hidden tests and Docker setups, run against AI coding agents.",
+        "Turing: ranking and comparing model answers against quality guidelines.",
+        "Revelo: judging model output for accuracy and quality.",
+      ],
+      am: [
+        "Shipd፣ Project Eris፦ የራሳቸው ዳታ፣ የሥራ መግለጫ እና ራስ-ሰር ውጤት አሰጣጥ ያላቸው የማሽን ለርኒንግ ፈተናዎች።",
+        "Shipd፣ Project Olympus፦ የተደበቁ ፈተናዎች እና Docker ያላቸው ረጃጅም የኮድ ፈተናዎች፣ በAI ኮድ ጸሐፊዎች ላይ የሚሞከሩ።",
+        "Turing፦ የሞዴል መልሶችን በጥራት መመሪያ መሠረት ማወዳደር እና ደረጃ መስጠት።",
+        "Revelo፦ የሞዴል ውጤቶችን ለትክክለኛነት እና ጥራት መገምገም።",
+      ],
+    },
+    stack: "Python, supervised learning, Docker",
+  },
+];
+
+// Work without a machine of its own.
+export const MORE = [
+  { title: "Aladia", kind: "software", year: "2024", what: { en: "Profile microservice for an Italian course platform. Over 1,000 hours, rated 5.0 out of 5", am: "ለጣሊያን የኮርስ መድረክ የprofile ማይክሮሰርቪስ። ከ1,000 ሰዓት በላይ፣ 5.0 ከ5 ደረጃ" }, link: "https://aladia.io/", ground: "#e0ab3f" },
+  { title: "Autonomous drone", kind: "ai", year: "2025", what: { en: "LiDAR drone simulation that learns by reinforcement and imitation", am: "በreinforcement እና imitation learning የሚማር የLiDAR ድሮን ሲሙሌሽን" }, link: "https://github.com/zioredd/auto-drone", ground: "#8fc7ff" },
+  { title: "GuzoSync", kind: "ai", what: { en: "AI-powered bus route optimisation", am: "በAI የሚታገዝ የአውቶቡስ መስመር ማመቻቻ" }, ground: "#9adbb8" },
+  { title: "Mella Marketing", kind: "software", year: "2024", what: { en: "Landing page, designed and built in React", am: "በReact የተነደፈ እና የተገነባ የማረፊያ ገጽ" }, link: "https://mellamarketing.netlify.app/", ground: "#f3cf13" },
+  { title: "Tanya Knudsen", kind: "software", year: "2024", what: { en: "Website for a teaching consultancy, designed and built", am: "ለማስተማር አማካሪ ድርጅት የተነደፈ እና የተገነባ ድረ-ገጽ" }, link: "https://tanyasite.netlify.app/", ground: "#8fce7c" },
+  { title: "Constantine African Foundation", kind: "software", year: "2023", what: { en: "Website for an African development foundation", am: "ለአፍሪካ የልማት ፋውንዴሽን የተሠራ ድረ-ገጽ" }, link: "https://constantinefoundation.org/", ground: "#e9f3d9" },
+  { title: "BIEBSM", kind: "software", year: "2023", what: { en: "Website for Berea, a ministry network, designed and built", am: "ለBerea የአገልግሎት ኔትወርክ የተነደፈ እና የተገነባ ድረ-ገጽ" }, link: "https://biebsm-org.vercel.app/", ground: "#f2b98a" },
+  { title: "YouTube clone", kind: "software", what: { en: "Practice project on the YouTube Data API", am: "በYouTube Data API ላይ የተሠራ የልምምድ ፕሮጀክት" }, link: "https://github.com/zioredd/Youtube-Clone", ground: "#ff9d8c" },
+];
+
+export const bySlug = (slug) => WORK.find((w) => w.slug === slug);

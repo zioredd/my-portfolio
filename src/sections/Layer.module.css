@@ -1,0 +1,30 @@
+.layer {
+  padding-block: calc(var(--header) + 1rem) clamp(4rem, 11vw, 11rem);
+}
+
+.word {
+  padding-inline: var(--gutter);
+  contain: layout style;
+}
+
+.word h2 {
+  /* Sized in Layer.jsx to fill the line at its widest. */
+  width: max-content;
+  font-weight: 850;
+  font-stretch: 150%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+:lang(am) .word h2 {
+  line-height: 1.25;
+}
+
+.line {
+  margin: clamp(1rem, 2.5vw, 2.25rem) var(--gutter) 0 auto;
+  padding-left: var(--gutter);
+  max-width: 48rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.3;
+}

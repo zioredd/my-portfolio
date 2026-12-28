@@ -1,103 +1,49 @@
-"use client";
-import "./fonts.css";
-import "./App.css";
-import { Route, Routes, useLocation } from "react-router-dom";
-import Home from "./screens/Home";
-import React, { useEffect } from "react";
-import Layout from "./components/Layout";
-import ScrollToTop from "./components/ScrollToTop";
-import i18n from "i18next";
-import { useTranslation, initReactI18next } from "react-i18next";
-import tEn from "./locales/en/translation.json";
-import tAm from "./locales/am/translation.json";
-import ProjectDataForIndividualWork from "./components/ProjectDataForIndividualWork";
-import ArchieveData from "./components/ArchieveData";
-import Navbar from "./components/NavigationBar/Navbar";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { useCopy } from "./lib/i18n.jsx";
+import { goToSection } from "./lib/scroll.js";
+import { TransitionProvider } from "./ui/Transition.jsx";
+import Header from "./ui/Header.jsx";
+import Home from "./pages/Home.jsx";
+import Work from "./pages/Work.jsx";
+import Case from "./pages/Case.jsx";
+import Missing from "./pages/Missing.jsx";
 
-i18n.use(initReactI18next).init({
-  resources: {
-    en: {
-      translation: tEn,
-    },
-    am: {
-      translation: tAm,
-    },
-  },
-  lng: "en",
-  fallbackLng: "en",
+const copy = { en: { skip: "Skip to content" }, am: { skip: "ወደ ይዘቱ ዝለል" } };
 
-  interpolation: {
-    escapeValue: false,
-  },
-});
-
-const changeLang = (l) => {
-  return () => {
-    i18n.changeLanguage(l);
-
-    localStorage.setItem("lang", l);
-  };
-};
-
-export const TranslationContext = React.createContext();
-export const ThemeContext = React.createContext();
-
-function App() {
-  const { t } = useTranslation();
-  const location = useLocation();
-  const [theme, setTheme] = React.useState(localStorage.getItem("theme") || "dark");
-
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    console.log("Switching theme to:", newTheme);
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
-
+function ScrollReset() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
   useEffect(() => {
-    let currentLang = localStorage.getItem("lang");
-    i18n.changeLanguage(currentLang);
-    
-    // Theme application
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-      document.body.classList.add("dark");
-      console.log("Applied .dark class");
-    } else {
-      document.documentElement.classList.remove("dark");
-      document.body.classList.remove("dark");
-      console.log("Removed .dark class");
+    if (hash) {
+      goToSection(hash.slice(1));
+    } else if (type !== "POP") {
+      scrollTo(0, 0);
     }
-  }, [theme]);
-
-  const themeValue = { theme, toggleTheme };
-
-  return (
-    <>
-    <ThemeContext.Provider value={themeValue}>
-      <Layout>
-        <TranslationContext.Provider value={t}>
-          <Navbar 
-            changeLang={changeLang} 
-            location={location} 
-            theme={theme} 
-            toggleTheme={toggleTheme} 
-          />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route
-              path="/projects/:id"
-              element={<ProjectDataForIndividualWork />}
-            />
-
-            <Route path="/archieve" element={<ArchieveData />} />
-          </Routes>
-        </TranslationContext.Provider>
-      </Layout>
-    </ThemeContext.Provider>
-      <ScrollToTop />
-    </>
-  );
+  }, [pathname, hash, type]);
+  return null;
 }
 
-export default App;
+export default function App() {
+  const c = useCopy(copy);
+  return (
+    <TransitionProvider>
+      <a className="skip" href="#content">
+        {c.skip}
+      </a>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/work/:slug" element={<Case />} />
+        {/* Addresses from the previous site */}
+        <Route path="/projects/*" element={<Navigate to="/work" replace />} />
+        <Route path="/archieve" element={<Navigate to="/work" replace />} />
+        <Route path="/about" element={<Navigate to="/#years" replace />} />
+        <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+        <Route path="*" element={<Missing />} />
+      </Routes>
+      <ScrollReset />
+    </TransitionProvider>
+  );
+}

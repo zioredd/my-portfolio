@@ -1,0 +1,176 @@
+.shop {
+  --machine-fg: #fff4df;
+  --machine-bg: #7c1d12;
+  background: #7c1d12;
+  color: #fff4df;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.9fr) minmax(0, 1.25fr) minmax(220px, 0.85fr);
+  gap: 1.5rem clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: end;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  border-radius: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.jar {
+  width: min(100%, 21rem);
+  margin-inline: auto;
+}
+
+.lid {
+  height: 1.6rem;
+  width: 74%;
+  margin: 0 auto 0.35rem;
+  background: #ffc60b;
+  border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+}
+
+.glass {
+  aspect-ratio: 96 / 124;
+  border-radius: 2.6rem 2.6rem 1.4rem 1.4rem;
+  overflow: clip;
+  background: #f7e7cb;
+  box-shadow: inset 0 0 0 5px #fff4df;
+}
+
+.glass canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.counter {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.goods {
+  display: grid;
+}
+
+.goods button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: 0 0.9rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.7rem 0;
+  border: 0;
+  border-top: 2px solid #a0483a;
+  background: none;
+}
+
+.goods li:last-child button {
+  border-bottom: 2px solid #a0483a;
+}
+
+.goods i {
+  grid-row: span 2;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--spice);
+  box-shadow: 0 0 0 2px #fff4df;
+  transition: transform 0.4s var(--ease);
+}
+
+.goods button:hover:not(:disabled) i {
+  transform: scale(1.18) translateX(0.2rem);
+}
+
+.trio i {
+  background: conic-gradient(#dba03a 0 33%, #a92c1b 0 66%, #ee5a24 0) !important;
+}
+
+.goods b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 105%;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.goods span {
+  font-variant-numeric: tabular-nums;
+}
+
+.goods small {
+  grid-column: 2 / -1;
+  font-size: 0.9375rem;
+  color: #f3c9ac;
+}
+
+.goods button:disabled {
+  cursor: not-allowed;
+}
+
+.goods button:disabled :is(b, span, i) {
+  opacity: 0.45;
+}
+
+.receipt {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  align-content: end;
+}
+
+.receipt select {
+  background: #7c1d12;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  padding: 0.3rem 0.2rem;
+  font-weight: 700;
+  min-height: 2.5rem;
+}
+
+.receipt dl {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.2rem;
+}
+
+.receipt dd {
+  margin: 0;
+}
+
+.receipt .total {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1.6rem;
+  margin-top: 0.4rem;
+}
+
+.note {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  max-width: 78ch;
+  color: #f3c9ac;
+}
+
+@media (max-width: 1000px) {
+  .shop {
+    grid-template-columns: minmax(170px, 0.7fr) 1fr;
+  }
+
+  .receipt {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .shop {
+    grid-template-columns: 1fr;
+  }
+
+  .jar {
+    width: 62%;
+  }
+}

@@ -1,0 +1,10 @@
+/* Only the letters in "ዚኦር" and "አማርኛ" (Noto Sans Ethiopic, OFL). Lets the
+   language switch and the hero use them without fetching the full 330 KB font. */
+@font-face {
+  font-family: "Ethiopic Name";
+  src: url("./ethiopic-name.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+122D, U+129B, U+12A0, U+12A6, U+121B, U+12DA;
+}

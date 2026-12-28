@@ -1,0 +1,57 @@
+.machine {
+  --machine-bg: var(--sun);
+  display: contents;
+}
+
+.stage {
+  position: relative;
+  background: var(--sun);
+  overflow: clip;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sketch {
+  pointer-events: none;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 130%;
+  font-size: 25vw;
+  line-height: 0.8;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  align-content: end;
+}
+
+.status {
+  font-size: 1rem;
+  line-height: 1.45;
+  max-width: 44ch;
+  font-variant-numeric: tabular-nums;
+  min-height: 4.35em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
