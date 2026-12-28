@@ -1,0 +1,167 @@
+.escrow {
+  --machine-fg: var(--ink);
+  --machine-bg: #fff;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 4rem);
+}
+
+.easel {
+  align-self: center;
+}
+
+.crate {
+  transition: transform 0.8s var(--ease);
+  border: clamp(8px, 1vw, 14px) solid #1b1310;
+  outline: 3px solid #d99b2b;
+  outline-offset: calc(-1 * clamp(8px, 1vw, 14px));
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+}
+
+.escrow[data-state="shipped"] .crate {
+  transform: translateX(12%) rotate(4deg) scale(0.9);
+}
+
+.escrow:is([data-state="delivered"], [data-state="withdrawn"]) .crate {
+  transform: scale(1.03);
+}
+
+.easel figcaption {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.desk {
+  display: grid;
+  gap: 1.4rem;
+  align-content: center;
+  min-width: 0;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.message {
+  min-height: 3em;
+  max-width: 46ch;
+}
+
+.message[data-refused="true"] {
+  font-weight: 700;
+  color: #b3200b;
+}
+
+.tanks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.tank {
+  position: relative;
+  height: 11.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0.7rem;
+  background: #ecefe6;
+  overflow: clip;
+  isolation: isolate;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.tank i {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform-origin: bottom;
+  transition: transform 0.9s var(--ease);
+  background: var(--fill);
+}
+
+.tank b {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+}
+
+.tank[data-k="held"] {
+  --fill: var(--sun);
+}
+
+.tank[data-k="seller"] {
+  --fill: #ff8a3d;
+}
+
+.tank[data-k="fee"] {
+  --fill: var(--rose);
+}
+
+.tank[data-k="bank"] {
+  --fill: #7fd1b0;
+}
+
+.ledger {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger :is(th, td) {
+  text-align: left;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #0b2b2633;
+}
+
+.ledger :is(th, td):last-child:not([colspan]) {
+  text-align: right;
+}
+
+.ledger tbody {
+  display: table-row-group;
+}
+
+.note {
+  font-size: 1rem;
+}
+
+@media (max-width: 820px) {
+  .escrow {
+    grid-template-columns: 1fr;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .crate {
+    width: min(70%, 17rem);
+  }
+
+  .tanks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tank {
+    height: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crate,
+  .tank i {
+    transition: none;
+  }
+}

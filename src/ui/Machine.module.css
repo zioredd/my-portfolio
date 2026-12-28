@@ -1,0 +1,31 @@
+.waiting {
+  min-height: 36rem;
+  display: grid;
+  place-items: center;
+}
+
+.waiting i {
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%;
+  background: var(--ink);
+  box-shadow: 0 0 0 0.45rem var(--flame), 0 0 0 0.9rem var(--rose), 0 0 0 1.35rem var(--sun);
+  animation: turn 3s linear infinite;
+}
+
+.failed {
+  padding: 3rem 0;
+  font-weight: 600;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting i {
+    animation: none;
+  }
+}

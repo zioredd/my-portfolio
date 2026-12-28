@@ -1,0 +1,59 @@
+.studio {
+  --machine-fg: var(--ink);
+  --machine-bg: var(--chalk);
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(16rem, 1fr);
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  align-items: end;
+}
+
+.frame {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 1280 / 720;
+}
+
+.frame canvas {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.desk {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.words {
+  display: grid;
+  font-size: 1rem;
+}
+
+.words input {
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid currentColor;
+  border-radius: 0;
+  background: none;
+  padding: 0.2rem 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.desk p {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1000px) {
+  .studio {
+    grid-template-columns: 1fr;
+  }
+}

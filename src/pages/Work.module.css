@@ -1,0 +1,97 @@
+.work {
+  background: var(--chalk);
+  min-height: 100svh;
+  padding: calc(var(--header) + clamp(2rem, 6vw, 6rem)) 0 clamp(4rem, 8vw, 8rem);
+}
+
+.work > :not(ul) {
+  margin-inline: var(--gutter);
+}
+
+.work h1 {
+  font-size: clamp(3rem, 1rem + 9vw, 11rem);
+  font-stretch: 80%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(1.5rem, 4vw, 4rem);
+}
+
+.list {
+  margin-top: 2rem;
+}
+
+.list li > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 5.5rem;
+  gap: 0.25rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: 1.1rem var(--gutter);
+  text-decoration: none;
+  position: relative;
+  isolation: isolate;
+  transition: color 0.2s;
+}
+
+.list li > *::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--row);
+  transform: scaleY(0);
+  transition: transform 0.4s var(--ease);
+}
+
+.list b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-stretch: 70%;
+  transition: font-stretch 0.5s var(--ease);
+}
+
+.list span {
+  line-height: 1.35;
+}
+
+.list small {
+  font-size: 1rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.list a:is(:hover, :focus-visible) {
+  color: var(--row-text);
+}
+
+.list a:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+
+.list a:is(:hover, :focus-visible) b {
+  font-stretch: 100%;
+}
+
+.list a:focus-visible {
+  outline-offset: -6px;
+}
+
+@media (max-width: 700px) {
+  .list li > * {
+    grid-template-columns: 1fr auto;
+  }
+
+  .list span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list b,
+  .list li > *::before {
+    transition: none;
+  }
+}

@@ -1,13 +1,20 @@
-import React, { useEffect } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource-variable/noto-sans-ethiopic/wdth.css";
+import "./styles/ethiopic-name.css";
+import "./styles/base.css";
 import App from "./App.jsx";
-import "./index.css";
-import { BrowserRouter as Router } from "react-router-dom";
+import { LangProvider } from "./lib/i18n.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <Router>
-      <App />
-    </Router>
-  </React.StrictMode>
+    <BrowserRouter>
+      <LangProvider>
+        <App />
+      </LangProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
 );

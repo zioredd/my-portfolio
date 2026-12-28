@@ -1,0 +1,26 @@
+.bands {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.bands i {
+  position: absolute;
+  inset: -8vh -10vw;
+  border-radius: 50% / 8vh;
+  transform: translateY(115%);
+}
+
+.bands i:nth-child(1) {
+  background: var(--rose);
+}
+
+.bands i:nth-child(2) {
+  background: var(--flame);
+}
+
+.bands i:nth-child(3) {
+  background: var(--ink);
+}

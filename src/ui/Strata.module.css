@@ -1,0 +1,10 @@
+.strata {
+  height: clamp(110px, 18vw, 260px);
+  overflow: clip;
+  margin-block: -1px;
+}
+
+.strata svg {
+  width: 100%;
+  height: 100%;
+}

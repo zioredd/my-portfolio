@@ -1,0 +1,86 @@
+/* Both take their colours from the machine they sit in: --fg and --bg. */
+.button {
+  --fg: var(--machine-fg, var(--ink));
+  --bg: var(--machine-bg, var(--chalk));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid var(--fg);
+  border-radius: 99px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  transition: border-radius 0.35s var(--ease), background-color 0.2s, color 0.2s;
+}
+
+.button:hover:not(:disabled) {
+  border-radius: 0.55rem;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.quiet {
+  background: transparent;
+  color: var(--fg);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.choice {
+  --fg: var(--machine-fg, var(--ink));
+  --bg: var(--machine-bg, var(--chalk));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.choice button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  border: 2px solid color-mix(in srgb, var(--fg) 35%, transparent);
+  border-radius: 99px;
+  background: none;
+  color: var(--fg);
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: border-radius 0.35s var(--ease);
+}
+
+.choice button:hover {
+  border-color: var(--fg);
+}
+
+.choice button[aria-pressed="true"] {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+  border-radius: 0.55rem;
+}
+
+.small button {
+  min-height: 2.25rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9375rem;
+}
+
+@media (pointer: coarse) {
+  .choice button {
+    min-height: 2.75rem;
+  }
+}
